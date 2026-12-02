@@ -1,58 +1,143 @@
 
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rebirth 2048 Studio</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #101629;
-      color: white;
-      text-align: center;
-    }
-    header {
-      padding: 70px 20px;
-      background: linear-gradient(135deg, #172b48, #51417d);
-    }
-    h1 { font-size: 42px; }
-    section { padding: 35px 20px; }
-    .card {
-      max-width: 600px;
-      margin: 20px auto;
-      padding: 25px;
-      border-radius: 18px;
-      background: #202b43;
-    }
-    footer { padding: 25px; color: #aab4cc; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rebirth 2048 is a creature evolution puzzle game. Explore six worlds and join the player community.">
+<meta name="theme-color" content="#0b1020">
+<title>Rebirth 2048 Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151e35;--line:#293654;--muted:#aab7d0;--accent:#8bdcff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#283d67 0,transparent 55%),var(--bg);color:#f6f8ff;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:min(1100px,calc(100% - 36px));margin:auto}
+nav{display:flex;justify-content:space-between;gap:18px;padding:20px 0}
+.brand{font-weight:900;letter-spacing:.12em;color:#fff}
+.navlinks{display:flex;gap:18px;flex-wrap:wrap}
+.hero{text-align:center;padding:76px 0 66px}
+.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem}
+.hero h1{font-size:clamp(2.6rem,8vw,5.4rem);line-height:1.02;margin:14px 0}
+.hero p{color:var(--muted);font-size:1.15rem;max-width:650px;margin:18px auto 28px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;background:linear-gradient(100deg,#5cc9ed,#a99aff);color:#07101f;font-weight:850}
+.btn.secondary{background:transparent;border:1px solid #60749a;color:#fff}
+section{padding:44px 0}
+.section-head{text-align:center;margin-bottom:26px}
+.section-head h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 8px}
+.section-head p,.muted{color:var(--muted)}
+.panel{background:linear-gradient(145deg,rgba(26,39,67,.96),rgba(17,26,46,.96));border:1px solid var(--line);border-radius:22px;padding:26px}
+.intro{max-width:820px;margin:auto;text-align:center}
+.worlds{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.world{overflow:hidden;padding:0}
+.world img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#202d49}
+.world div{padding:16px 18px}
+.world h3{margin:0 0 4px}
+.world p{margin:0;color:var(--muted);font-size:.92rem}
+.community{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center}
+.community p,.community li{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem}
+.footrow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.worlds{grid-template-columns:repeat(2,1fr)}.community{grid-template-columns:1fr}.hero{padding-top:54px}}
+@media(max-width:480px){.worlds{grid-template-columns:1fr}.wrap{width:calc(100% - 28px)}nav{flex-direction:column}}
+</style>
 </head>
 <body>
-  <header>
-    <h1>REBIRTH 2048</h1>
-    <p>Play. Evolve. Rebirth.</p>
-    <p>Rebirth 2048 Studio Official Website</p>
-  </header>
-
-  <section>
-    <div class="card">
-      <h2>About the Game</h2>
-      <p>A creature evolution puzzle game inspired by 2048.</p>
-    </div>
-    <div class="card">
-      <h2>Six Worlds</h2>
-      <p>Ocean · Land · Sky · History · Technology · Universe</p>
-    </div>
-    <div class="card">
-      <h2>Our Studio</h2>
-      <p>Creating playful experiences built around discovery and evolution.</p>
-    </div>
-  </section>
-
-  <footer>
-    © 2026 Rebirth 2048 Studio
-  </footer>
+<div class="wrap">
+<nav>
+<a class="brand" href="#">REBIRTH 2048</a>
+<div class="navlinks">
+<a href="#game">The Game</a>
+<a href="#worlds">Six Worlds</a>
+<a href="community.html">Community</a>
+<a href="privacy.html">Privacy</a>
+</div>
+</nav>
+<header class="hero">
+<div class="eyebrow">Rebirth 2048 Studio</div>
+<h1>PLAY. EVOLVE.<br>REBIRTH.</h1>
+<p>A creature-evolution puzzle adventure inspired by 2048. Combine, discover, and explore six imaginative worlds.</p>
+<div class="actions">
+<a class="btn" href="community.html">Join the Community</a>
+<a class="btn secondary" href="#game">Discover the Game</a>
+</div>
+</header>
+<section id="game">
+<div class="panel intro">
+<div class="section-head">
+<h2>A Different Kind of 2048</h2>
+<p>Every merge is a step in evolution.</p>
+</div>
+<p>Rebirth 2048 turns the familiar merge-puzzle idea into a journey of discovery. Match creatures, evolve new species, and push your way through themed worlds—from the ocean depths to the edge of the universe.</p>
+</div>
+</section>
+<section id="worlds">
+<div class="section-head">
+<h2>Explore Six Worlds</h2>
+<p>Six chapters. Countless discoveries.</p>
+</div>
+<div class="worlds">
+<article class="panel world">
+<img src="https://raw.githubusercontent.com/johnbutyno3/rebirth_2048_standalone/main/assets/creatures/chapter_01_ocean/creature_1024.png" alt="Ocean world creature">
+<div><h3>01 · Ocean</h3><p>Discover life beneath the waves.</p></div>
+</article>
+<article class="panel world">
+<img src="https://raw.githubusercontent.com/johnbutyno3/rebirth_2048_standalone/main/assets/creatures/chapter_02_land/creature_1024.png" alt="Land world creature">
+<div><h3>02 · Land</h3><p>Explore the world of terrestrial life.</p></div>
+</article>
+<article class="panel world">
+<img src="https://raw.githubusercontent.com/johnbutyno3/rebirth_2048_standalone/main/assets/creatures/chapter_03_sky/creature_1024.png" alt="Sky world creature">
+<div><h3>03 · Sky</h3><p>Rise into the world above the clouds.</p></div>
+</article>
+<article class="panel world">
+<img src="https://raw.githubusercontent.com/johnbutyno3/rebirth_2048_standalone/main/assets/creatures/chapter_04_history/history_1024_communication.png" alt="History world creature">
+<div><h3>04 · History</h3><p>Travel through the story of civilization.</p></div>
+</article>
+<article class="panel world">
+<img src="https://raw.githubusercontent.com/johnbutyno3/rebirth_2048_standalone/main/assets/creatures/chapter_05_modern_world/modern_16384_robot.png" alt="Technology world creature">
+<div><h3>05 · Technology</h3><p>Meet the creations of the modern age.</p></div>
+</article>
+<article class="panel world">
+<img src="https://raw.githubusercontent.com/johnbutyno3/rebirth_2048_standalone/main/assets/creatures/chapter_06_universe/universe_131072_god_perspective.png" alt="Universe world creature">
+<div><h3>06 · Universe</h3><p>Journey beyond the stars.</p></div>
+</article>
+</div>
+</section>
+<section>
+<div class="panel community">
+<div>
+<div class="eyebrow">Player Community</div>
+<h2>Share Your Rebirth</h2>
+<p>Show your best evolutions, post screenshots, exchange strategies, and meet other players. The community is hosted through GitHub Discussions.</p>
+<a class="btn" href="community.html">Visit Community</a>
+</div>
+<div>
+<ul>
+<li>Share text and gameplay images</li>
+<li>Reply and react to posts</li>
+<li>Report inappropriate content</li>
+<li>Community participation is separate from the game</li>
+</ul>
+</div>
+</div>
+</section>
+<section>
+<div class="panel intro">
+<h2>About the Studio</h2>
+<p>Rebirth 2048 Studio creates playful experiences built around discovery and evolution.</p>
+<p><strong>Creative credits:</strong> Artwork created by John with Google Gemini and ChatGPT.</p>
+<p>Contact: <a href="mailto:rebirth2048@gmail.com">rebirth2048@gmail.com</a></p>
+</div>
+</section>
+<footer>
+<div class="footrow">
+<span>© 2026 Rebirth 2048 Studio</span>
+<span><a href="community.html">Community</a> · <a href="privacy.html">Privacy Policy</a> · <a href="mailto:rebirth2048@gmail.com">Contact</a></span>
+</div>
+</footer>
+</div>
 </body>
 </html>
