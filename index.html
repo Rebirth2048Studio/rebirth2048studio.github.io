@@ -4,171 +4,578 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Rebirth 2048 is a creature-evolution puzzle adventure. Combine creatures, discover new species, and explore six imaginative worlds.">
+<meta name="description" content="Discover Rebirth 2048, a creature evolution puzzle adventure. Explore six worlds, combine creatures and discover new forms of life.">
 <meta name="theme-color" content="#080d1b">
 <title>Rebirth 2048 Studio | Play. Evolve. Rebirth.</title>
+
 <style>
-:root{color-scheme:dark;--bg:#080d1b;--panel:#111b31;--line:#293a5b;--muted:#a9b8d2;--accent:#8be0ff;--white:#f5f8ff}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:radial-gradient(ellipse at 50% -18%,#263d68 0,transparent 54%),var(--bg);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.65}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0}
-.brand{font-weight:950;letter-spacing:.13em;color:#fff}
-.navlinks{display:flex;gap:22px;flex-wrap:wrap;font-size:.95rem}
-.hero{text-align:center;padding:82px 0 74px}
-.eyebrow{color:var(--accent);font-weight:850;letter-spacing:.22em;text-transform:uppercase;font-size:.76rem}
-.hero h1{font-size:clamp(2.8rem,8vw,5.8rem);line-height:.99;letter-spacing:-.045em;margin:17px 0}
-.hero p{color:var(--muted);font-size:clamp(1rem,2.5vw,1.2rem);max-width:690px;margin:22px auto 30px}
-.actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 21px;border-radius:999px;background:linear-gradient(105deg,#63d5f2,#b6a4ff);color:#07101e;font-weight:850}
-.btn.secondary{background:transparent;border:1px solid #62789f;color:#fff}
-section{padding:42px 0}
-.section-head{text-align:center;margin-bottom:27px}
-.section-head h2{font-size:clamp(1.8rem,4vw,2.7rem);margin:0 0 7px}
-.section-head p,.muted{color:var(--muted);margin:0}
-.panel{background:linear-gradient(145deg,rgba(21,34,59,.97),rgba(13,23,42,.97));border:1px solid var(--line);border-radius:23px}
-.intro{max-width:850px;margin:auto;text-align:center;padding:34px}
-.intro>p{color:var(--muted)}
-.worlds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.world{overflow:hidden;transition:transform .2s ease,border-color .2s ease}
-.world:hover{transform:translateY(-4px);border-color:#5b82b2}
-.world-art{aspect-ratio:16/8;display:grid;place-items:center;position:relative;overflow:hidden;font-size:clamp(3.4rem,7vw,5rem);isolation:isolate}
-.world-art:before,.world-art:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.16);border-radius:50%;width:72%;aspect-ratio:1;z-index:-1}
-.world-art:after{width:48%;transform:rotate(35deg);border-style:dashed}
-.world-art span{filter:drop-shadow(0 9px 12px rgba(0,0,0,.38));letter-spacing:.08em}
-.ocean{background:radial-gradient(circle at 50% 45%,#38bdf8 0,transparent 28%),linear-gradient(135deg,#064e70,#0e7490,#082f49)}
-.land{background:radial-gradient(circle at 50% 45%,#a3e635 0,transparent 27%),linear-gradient(135deg,#365314,#4d7c0f,#713f12)}
-.sky{background:radial-gradient(circle at 50% 45%,#bae6fd 0,transparent 30%),linear-gradient(135deg,#1e40af,#0284c7,#164e63)}
-.history{background:radial-gradient(circle at 50% 45%,#fbbf24 0,transparent 28%),linear-gradient(135deg,#78350f,#a16207,#451a03)}
-.technology{background:radial-gradient(circle at 50% 45%,#67e8f9 0,transparent 28%),linear-gradient(135deg,#312e81,#4338ca,#134e4a)}
-.universe{background:radial-gradient(circle at 50% 45%,#c4b5fd 0,transparent 28%),linear-gradient(135deg,#1e1b4b,#581c87,#111827)}
-.world-copy{padding:17px 19px 20px}
-.world h3{margin:0 0 4px;font-size:1.12rem}
-.world p{margin:0;color:var(--muted);font-size:.94rem}
-.community{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center;padding:30px}
-.community p,.community li{color:var(--muted)}
-.community ul{padding-left:20px}
-.community li{margin:7px 0}
-.community .btn{margin-top:8px}
-.credits{padding:34px}
-.credits p{color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:27px 0 34px;color:var(--muted);font-size:.9rem}
-.footrow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(max-width:760px){.worlds{grid-template-columns:repeat(2,minmax(0,1fr))}.community{grid-template-columns:1fr}.hero{padding:60px 0 52px}}
-@media(max-width:500px){.wrap{width:calc(100% - 28px)}nav{align-items:flex-start;flex-direction:column}.navlinks{gap:13px 18px}.worlds{grid-template-columns:1fr}.world-art{aspect-ratio:16/7}.intro{padding:25px 20px}.community{padding:24px 20px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.world{transition:none}.world:hover{transform:none}}
+:root {
+  color-scheme: dark;
+  --bg: #080d1b;
+  --panel: #111b31;
+  --panel2: #172642;
+  --line: #293a5b;
+  --muted: #a9b8d2;
+  --accent: #8be0ff;
+  --white: #f5f8ff;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 30px;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% -15%, #263d68 0, transparent 55%),
+    var(--bg);
+  color: var(--white);
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  line-height: 1.65;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+img { max-width: 100%; }
+
+.wrap {
+  width: min(1160px, calc(100% - 40px));
+  margin: auto;
+}
+
+/* Navigation */
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 0;
+}
+
+.brand {
+  color: #fff;
+  font-weight: 950;
+  letter-spacing: .13em;
+  font-size: 1.05rem;
+}
+
+.navlinks {
+  display: flex;
+  gap: 23px;
+  flex-wrap: wrap;
+  font-size: .94rem;
+}
+
+/* Hero */
+
+.hero {
+  text-align: center;
+  padding: 86px 0 78px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-weight: 850;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  font-size: .76rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  line-height: .98;
+  letter-spacing: -.05em;
+  margin: 18px 0;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: clamp(1rem, 2.5vw, 1.22rem);
+  max-width: 720px;
+  margin: 22px auto 30px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 23px;
+  border-radius: 999px;
+  background: linear-gradient(105deg, #63d5f2, #b6a4ff);
+  color: #07101e;
+  font-weight: 850;
+  transition: transform .2s ease;
+}
+
+.btn:hover {
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.btn.secondary {
+  background: transparent;
+  border: 1px solid #62789f;
+  color: #fff;
+}
+
+/* Common sections */
+
+section { padding: 44px 0; }
+
+.section-head {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-head h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin: 0 0 7px;
+}
+
+.section-head p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.panel {
+  background: linear-gradient(145deg, rgba(21,34,59,.97), rgba(13,23,42,.97));
+  border: 1px solid var(--line);
+  border-radius: 23px;
+}
+
+.intro {
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+  padding: 38px;
+}
+
+.intro > p {
+  color: var(--muted);
+}
+
+/* Six worlds */
+
+.worlds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.world {
+  overflow: hidden;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.world:hover {
+  transform: translateY(-4px);
+  border-color: #6b91c4;
+}
+
+.world-art {
+  aspect-ratio: 16 / 9;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 15px;
+  overflow: hidden;
+  background: #101d35;
+}
+
+.world-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 190px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,.4));
+}
+
+.world-art img + img {
+  border-left: 1px solid rgba(255,255,255,.18);
+  padding-left: 10px;
+}
+
+.ocean {
+  background: radial-gradient(circle at 25% 50%, #0e7490, transparent 65%), linear-gradient(135deg,#064e70,#082f49);
+}
+
+.land {
+  background: radial-gradient(circle at 25% 50%, #4d7c0f, transparent 65%), linear-gradient(135deg,#365314,#713f12);
+}
+
+.sky {
+  background: radial-gradient(circle at 25% 50%, #0284c7, transparent 65%), linear-gradient(135deg,#1e40af,#164e63);
+}
+
+.history {
+  background: radial-gradient(circle at 25% 50%, #a16207, transparent 65%), linear-gradient(135deg,#78350f,#451a03);
+}
+
+.technology {
+  background: radial-gradient(circle at 25% 50%, #4338ca, transparent 65%), linear-gradient(135deg,#312e81,#134e4a);
+}
+
+.universe {
+  background: radial-gradient(circle at 25% 50%, #581c87, transparent 65%), linear-gradient(135deg,#1e1b4b,#111827);
+}
+
+.world-copy {
+  padding: 18px 20px 21px;
+}
+
+.world h3 {
+  margin: 0 0 5px;
+  font-size: 1.15rem;
+}
+
+.world p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .94rem;
+}
+
+/* Community */
+
+.community {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 28px;
+  align-items: center;
+  padding: 34px;
+}
+
+.community p,
+.community li {
+  color: var(--muted);
+}
+
+.community ul { padding-left: 21px; }
+
+.community li { margin: 8px 0; }
+
+.community .btn { margin-top: 10px; }
+
+/* Studio */
+
+.credits {
+  padding: 38px;
+}
+
+.credits p { color: var(--muted); }
+
+.credits strong { color: var(--white); }
+
+/* Footer */
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 36px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.footrow {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+  .worlds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .community {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .wrap {
+    width: calc(100% - 28px);
+  }
+
+  nav {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .navlinks {
+    gap: 12px 18px;
+  }
+
+  .hero {
+    padding: 62px 0 54px;
+  }
+
+  .worlds {
+    grid-template-columns: 1fr;
+  }
+
+  .world-art {
+    aspect-ratio: 16 / 8;
+  }
+
+  .world-art img {
+    max-height: 180px;
+  }
+
+  .intro,
+  .community,
+  .credits {
+    padding: 25px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .world, .btn { transition: none; }
+  .world:hover, .btn:hover { transform: none; }
+}
 </style>
 </head>
+
 <body>
 <div class="wrap">
+
 <nav aria-label="Main navigation">
-<a class="brand" href="index.html">REBIRTH 2048</a>
-<div class="navlinks">
-<a href="#game">The Game</a>
-<a href="#worlds">Six Worlds</a>
-<a href="community.html">Community</a>
-<a href="privacy.html">Privacy</a>
-</div>
+  <a class="brand" href="index.html">REBIRTH 2048</a>
+  <div class="navlinks">
+    <a href="#game">The Game</a>
+    <a href="#worlds">Six Worlds</a>
+    <a href="community.html">Community</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
 </nav>
 
 <header class="hero">
-<div class="eyebrow">Rebirth 2048 Studio</div>
-<h1>PLAY. EVOLVE.<br>REBIRTH.</h1>
-<p>A creature-evolution puzzle adventure inspired by 2048. Combine, discover, and explore six imaginative worlds.</p>
-<div class="actions">
-<a class="btn" href="community.html">Join the Community</a>
-<a class="btn secondary" href="#game">Discover the Game</a>
-</div>
+  <div class="eyebrow">Rebirth 2048 Studio</div>
+  <h1>PLAY. EVOLVE.<br>REBIRTH.</h1>
+  <p>
+    A creature-evolution puzzle adventure inspired by 2048.
+    Combine creatures, discover new species, and explore six imaginative worlds.
+  </p>
+  <div class="actions">
+    <a class="btn" href="community.html">Join the Community</a>
+    <a class="btn secondary" href="#worlds">Explore the Worlds</a>
+  </div>
 </header>
 
 <main>
+
 <section id="game">
-<div class="panel intro">
-<div class="section-head">
-<h2>A Different Kind of 2048</h2>
-<p>Every merge is a step in evolution.</p>
-</div>
-<p>Rebirth 2048 transforms the familiar merge-puzzle idea into a journey of discovery. Combine creatures, evolve new species, and push your way through themed worlds—from the ocean depths to the edge of the universe.</p>
-</div>
+  <div class="panel intro">
+    <div class="section-head">
+      <h2>A Different Kind of 2048</h2>
+      <p>Every merge is a step in evolution.</p>
+    </div>
+    <p>
+      Rebirth 2048 transforms the familiar merge-puzzle idea into
+      a journey of discovery. Combine creatures, evolve new species,
+      and push your way through themed worlds—from the ocean depths
+      to the edge of the universe.
+    </p>
+  </div>
 </section>
 
 <section id="worlds">
-<div class="section-head">
-<h2>Explore Six Worlds</h2>
-<p>Six chapters. Countless discoveries.</p>
-</div>
+  <div class="section-head">
+    <h2>Explore Six Worlds</h2>
+    <p>Six chapters. Two glimpses of evolution in every world.</p>
+  </div>
 
-<div class="worlds">
-<article class="panel world">
-<div class="world-art ocean" role="img" aria-label="Ocean world illustration"><span>🐠　🌊</span></div>
-<div class="world-copy"><h3>01 · Ocean</h3><p>Discover life beneath the waves.</p></div>
-</article>
+  <div class="worlds">
 
-<article class="panel world">
-<div class="world-art land" role="img" aria-label="Land world illustration"><span>🦁　🌿</span></div>
-<div class="world-copy"><h3>02 · Land</h3><p>Explore the world of terrestrial life.</p></div>
-</article>
+    <!-- Chapter 1: Ocean -->
+    <article class="panel world">
+      <div class="world-art ocean">
+        <img
+          src="https://raw.githubusercontent.com/johnbutyno3/rebirth_2048_standalone/main/assets/creatures/chapter_01_ocean/creature_02.png"
+          alt="Early ocean creature"
+          loading="lazy">
+        <img
+          src="https://raw.githubusercontent.com/johnbutyno3/rebirth_2048_standalone/main/assets/creatures/chapter_01_ocean/creature_2048.png"
+          alt="Advanced ocean creature"
+          loading="lazy">
+      </div>
+      <div class="world-copy">
+        <h3>01 · Ocean</h3>
+        <p>Discover life beneath the waves.</p>
+      </div>
+    </article>
 
-<article class="panel world">
-<div class="world-art sky" role="img" aria-label="Sky world illustration"><span>🦅　☁️</span></div>
-<div class="world-copy"><h3>03 · Sky</h3><p>Rise into the world above the clouds.</p></div>
-</article>
+    <!-- Chapter 2: Land -->
+    <article class="panel world">
+      <div class="world-art land">
+        <img
+          src="https://raw.githubusercontent.com/johnbutyno3/rebirth_2048_standalone/main/assets/creatures/chapter_02_land/creature_02.png"
+          alt="Early land creature"
+          loading="lazy">
+        <img
+          src="https://raw.githubusercontent.com/johnbutyno3/rebirth_2048_standalone/main/assets/creatures/chapter_02_land/creature_8192.png"
+          alt="Advanced land creature"
+          loading="lazy">
+      </div>
+      <div class="world-copy">
+        <h3>02 · Land</h3>
+        <p>Explore the world of terrestrial life.</p>
+      </div>
+    </article>
 
-<article class="panel world">
-<div class="world-art history" role="img" aria-label="History world illustration"><span>🏛️　🗿</span></div>
-<div class="world-copy"><h3>04 · History</h3><p>Travel through the story of civilization.</p></div>
-</article>
+    <!-- Chapter 3: Sky -->
+    <article class="panel world">
+      <div class="world-art sky">
+        <img
+          src="https://raw.githubusercontent.com/johnbutyno3/rebirth_2048_standalone/main/assets/creatures/chapter_03_sky/creature_02.png"
+          alt="Early sky creature"
+          loading="lazy">
+        <img
+          src="https://raw.githubusercontent.com/johnbutyno3/rebirth_2048_standalone/main/assets/creatures/chapter_03_sky/creature_16384.png"
+          alt="Advanced sky creature"
+          loading="lazy">
+      </div>
+      <div class="world-copy">
+        <h3>03 · Sky</h3>
+        <p>Rise into the world above the clouds.</p>
+      </div>
+    </article>
 
-<article class="panel world">
-<div class="world-art technology" role="img" aria-label="Technology world illustration"><span>🤖　⚙️</span></div>
-<div class="world-copy"><h3>05 · Technology</h3><p>Meet the creations of the modern age.</p></div>
-</article>
+    <!-- Chapter 4: History -->
+    <article class="panel world">
+      <div class="world-art history">
+        <img
+          src="https://raw.githubusercontent.com/johnbutyno3/rebirth_2048_standalone/main/assets/creatures/chapter_04_history/history_02_fire.png"
+          alt="Discovery of fire"
+          loading="lazy">
+        <img
+          src="https://raw.githubusercontent.com/johnbutyno3/rebirth_2048_standalone/main/assets/creatures/chapter_04_history/history_32768_internet.png"
+          alt="Internet age"
+          loading="lazy">
+      </div>
+      <div class="world-copy">
+        <h3>04 · History</h3>
+        <p>Travel through the story of civilization.</p>
+      </div>
+    </article>
 
-<article class="panel world">
-<div class="world-art universe" role="img" aria-label="Universe world illustration"><span>🌌　✨</span></div>
-<div class="world-copy"><h3>06 · Universe</h3><p>Journey beyond the stars.</p></div>
-</article>
-</div>
+    <!-- Chapter 5: Technology -->
+    <article class="panel world">
+      <div class="world-art technology">
+        <img
+          src="https://raw.githubusercontent.com/johnbutyno3/rebirth_2048_standalone/main/assets/creatures/chapter_05_modern_world/modern_02_watch.png"
+          alt="Early wristwatch technology"
+          loading="lazy">
+        <img
+          src="https://raw.githubusercontent.com/johnbutyno3/rebirth_2048_standalone/main/assets/creatures/chapter_05_modern_world/modern_65536_future_device.png"
+          alt="Future technology device"
+          loading="lazy">
+      </div>
+      <div class="world-copy">
+        <h3>05 · Technology</h3>
+        <p>Meet the creations of the modern age.</p>
+      </div>
+    </article>
+
+    <!-- Chapter 6: Universe -->
+    <article class="panel world">
+      <div class="world-art universe">
+        <img
+          src="https://raw.githubusercontent.com/johnbutyno3/rebirth_2048_standalone/main/assets/creatures/chapter_06_universe/universe_2_%20the%20Big%20Bang.png"
+          alt="The Big Bang"
+          loading="lazy">
+        <img
+          src="https://raw.githubusercontent.com/johnbutyno3/rebirth_2048_standalone/main/assets/creatures/chapter_06_universe/universe_131072_god_perspective.png"
+          alt="The universe at its ultimate scale"
+          loading="lazy">
+      </div>
+      <div class="world-copy">
+        <h3>06 · Universe</h3>
+        <p>Journey beyond the stars.</p>
+      </div>
+    </article>
+
+  </div>
 </section>
 
 <section>
-<div class="panel community">
-<div>
-<div class="eyebrow">Player Community</div>
-<h2>Share Your Rebirth</h2>
-<p>Show your evolutions, post gameplay screenshots, exchange strategies, and meet other players. Our community is hosted through GitHub Discussions.</p>
-<a class="btn" href="community.html">Visit Community</a>
-</div>
-<div>
-<ul>
-<li>Share text and gameplay images</li>
-<li>Reply and react to posts</li>
-<li>Report inappropriate content</li>
-<li>Community participation is separate from the game</li>
-</ul>
-</div>
-</div>
+  <div class="panel community">
+    <div>
+      <div class="eyebrow">Player Community</div>
+      <h2>Share Your Rebirth</h2>
+      <p>
+        Show your evolutions, post gameplay screenshots,
+        exchange strategies, and meet other players.
+        Our community is hosted through GitHub Discussions.
+      </p>
+      <a class="btn" href="community.html">Visit Community</a>
+    </div>
+
+    <div>
+      <ul>
+        <li>Share text and gameplay images</li>
+        <li>Reply and react to posts</li>
+        <li>Report inappropriate content</li>
+        <li>Community participation is separate from the game</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <section>
-<div class="panel intro credits">
-<h2>About the Studio</h2>
-<p>Rebirth 2048 Studio creates playful experiences built around discovery and evolution.</p>
-<p><strong>Creative credits:</strong> Artwork created by John with Google Gemini and ChatGPT.</p>
-<p>Contact: <a href="mailto:rebirth2048@gmail.com">rebirth2048@gmail.com</a></p>
-</div>
+  <div class="panel intro credits">
+    <h2>About the Studio</h2>
+    <p>
+      Rebirth 2048 Studio creates playful experiences
+      built around discovery and evolution.
+    </p>
+    <p>
+      <strong>Creative credits:</strong>
+      Artwork created by John with Google Gemini and ChatGPT.
+    </p>
+    <p>
+      Contact:
+      <a href="mailto:rebirth2048@gmail.com">rebirth2048@gmail.com</a>
+    </p>
+  </div>
 </section>
+
 </main>
 
 <footer>
-<div class="footrow">
-<span>© 2026 Rebirth 2048 Studio</span>
-<span><a href="community.html">Community</a> · <a href="privacy.html">Privacy Policy</a> · <a href="mailto:rebirth2048@gmail.com">Contact</a></span>
-</div>
+  <div class="footrow">
+    <span>© 2026 Rebirth 2048 Studio</span>
+    <span>
+      <a href="community.html">Community</a>
+      ·
+      <a href="privacy.html">Privacy Policy</a>
+      ·
+      <a href="mailto:rebirth2048@gmail.com">Contact</a>
+    </span>
+  </div>
 </footer>
+
 </div>
 </body>
 </html>
